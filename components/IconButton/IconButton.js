@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { PlusCircle, Settings, Trash2, X } from 'react-feather';
+import { Moon, PlusCircle, Settings, Sun, Trash2, X } from 'react-feather';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
 
 const ICONS = {
@@ -7,6 +7,8 @@ const ICONS = {
   trash: Trash2,
   add: PlusCircle,
   close: X,
+  sun: Sun,
+  moon: Moon,
 };
 
 export function IconButton({
@@ -37,7 +39,8 @@ const Wrapper = styled.div`
 
 const Button = styled.div`
   cursor: pointer;
-  color: ${({ theme }) => theme.colors.primary.main};
+  color: ${({ $active, theme }) =>
+    $active ? theme.colors.primary.dark : theme.colors.primary.main};
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary.dark};

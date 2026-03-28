@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 import { useStickyState } from '../lib/useStickyState';
+import { useWakeLock } from '../lib/useWakeLock';
 
 import {
   DiceContainer,
@@ -8,6 +9,7 @@ import {
   Button,
   SettingsDialog,
 } from '../components';
+import { IconButton } from '../components/IconButton';
 
 import { DICE_COLORS } from '../constants';
 
@@ -25,6 +27,7 @@ export default function Home() {
     { dice: DEFAULT_CONFIG },
     'settings'
   );
+  const { isActive: wakeLockActive, isSupported: wakeLockSupported, toggle: toggleWakeLock } = useWakeLock();
 
   const onClick = () => {
     const diceRollEvent = new Event('dice:roll');
@@ -38,6 +41,17 @@ export default function Home() {
         <DiceContainer diceConfig={settings.dice} />
         <ActionsLayout>
           <Button onClick={onClick}>Roll!</Button>
+          {wakeLockSupported && (
+            <WakeLockButton>
+              <IconButton
+                icon={wakeLockActive ? 'sun' : 'moon'}
+                label={wakeLockActive ? 'Screen lock enabled – click to disable' : 'Keep screen on'}
+                onClick={toggleWakeLock}
+                size={24}
+                $active={wakeLockActive}
+              />
+            </WakeLockButton>
+          )}
         </ActionsLayout>
       </LayoutWrapper>
       <SettingsDialog currentSettings={settings} setSettings={setSettings} />
@@ -59,4 +73,12 @@ const ActionsLayout = styled.div`
   padding: 32px 0;
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+`;
+
+const WakeLockButton = styled.div`
+  position: absolute;
+  right: 0;
 `;
